@@ -2233,5 +2233,54 @@ main>#services,footer#contact{padding-top:var(--ac-section-half)}
 #services :is(#r-app,#r-pr) .body{min-height:300px!important}
 #services :is(#r-app,#r-pr) .soon-stage{flex:1 1 auto;min-height:220px}
 @media(max-width:640px){#services .service-group .routes{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}#services .service-group .route>.cover{padding:22px 20px 12px!important}#services .service-group .route>.body{padding:0 20px 22px!important}#services :is(#r-app,#r-pr) .body{min-height:240px!important}#services :is(#r-app,#r-pr) .soon-stage{min-height:170px}}
-</style><script defer src="./card-alignment-v11.js?v=1"></script></body>
+</style><style id="ac-card-alignment-v12">
+#services .service-group[data-group] .routes .route .cover h3{font-size:var(--type-h3)!important;line-height:1.2!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;box-sizing:border-box}
+#services .service-group[data-group] .routes .route>.cover{box-sizing:border-box;flex-shrink:0!important;justify-content:flex-start!important}
+#services .service-group[data-group] .routes .route>.body{padding-top:12px!important;justify-content:flex-start!important}
+#services .service-group[data-group] .routes .route>.body>p{flex:0 0 auto!important;margin:0!important;box-sizing:border-box}
+#services .service-group[data-group] .routes .route>.body>.ac-align-description{font-size:16px!important;font-weight:500!important;line-height:1.6!important}
+#services .service-group[data-group] .routes .route>.body>.ac-align-includes{font-size:16px!important;font-weight:400!important;line-height:1.6!important}
+</style><script>(()=>{
+'use strict';
+const mobile=matchMedia('(max-width:640px)');
+const cards=[...document.querySelectorAll('#services .service-group .route')];
+const groups=[...document.querySelectorAll('#services .service-group .routes')];
+const lang=document.documentElement.lang.split('-')[0];
+const labels={en:['Show more','Show less'],ru:['Показать ещё','Свернуть'],it:['Mostra altro','Mostra meno']}[lang]||['Show more','Show less'];
+cards.forEach((card,i)=>{
+ const body=card.querySelector('.body'),list=body?.querySelector(':scope > .service-list');
+ if(!list)return;
+ const heading=list.previousElementSibling,desc=heading?.previousElementSibling;
+ if(heading?.tagName==='P')heading.classList.add('ac-align-includes');
+ if(desc?.tagName==='P')desc.classList.add('ac-align-description');
+ const items=[...list.children];if(items.length<=3)return;
+ const btn=document.createElement('button');btn.type='button';btn.className='ac-align-toggle';btn.textContent=labels[0];btn.setAttribute('aria-expanded','false');list.id=list.id||'ac-aligned-list-'+i;btn.setAttribute('aria-controls',list.id);
+ const set=open=>{items.slice(3).forEach(li=>li.hidden=!open);btn.textContent=labels[open?1:0];btn.setAttribute('aria-expanded',String(open));card.classList.toggle('ac-aligned-open',open);};
+ set(false);list.after(btn);btn.addEventListener('click',()=>{set(btn.getAttribute('aria-expanded')!=='true');schedule()});
+});
+let frame=0;
+function schedule(){if(!frame)frame=requestAnimationFrame(align)}
+function align(){
+ frame=0;
+ const selectors=['.cover h3','.cover','.ac-align-description','.ac-align-includes'];
+ cards.forEach(c=>{for(const el of c.querySelectorAll(selectors.join(','))){el.style.removeProperty('--ac-align-min');el.style.removeProperty('min-height');}});
+ if(mobile.matches)return;
+ for(const grid of groups){
+ const visible=[...grid.querySelectorAll(':scope > .route:not(.hide)')].filter(c=>c.getClientRects().length);
+ const cols=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+ if(cols<2)continue;
+ for(let i=0;i<visible.length;i+=cols){
+ const row=visible.slice(i,i+cols);
+ for(const selector of selectors){
+ const nodes=row.map(c=>c.querySelector(selector)).filter(Boolean);
+ const max=Math.max(0,...nodes.map(n=>n.offsetHeight));
+ nodes.forEach(n=>{n.style.setProperty('min-height',Math.ceil(max)+'px','important');});
+ }
+ }
+ }
+}
+window.addEventListener('resize',schedule,{passive:true});window.addEventListener('load',schedule);document.fonts?.ready.then(schedule);
+const observer=new MutationObserver(schedule);groups.forEach(g=>observer.observe(g,{subtree:true,attributes:true,attributeFilter:['class','hidden'],childList:true}));
+schedule();
+})();</script></body>
 </html>
