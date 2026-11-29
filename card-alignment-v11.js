@@ -20,20 +20,19 @@ let frame=0;
 function schedule(){if(!frame)frame=requestAnimationFrame(align)}
 function align(){
  frame=0;
- cards.forEach(c=>{for(const el of c.querySelectorAll('.cover,.cover h3,.ac-align-description,.ac-align-includes'))el.style.removeProperty('--ac-align-min');});
+ const selectors=['.cover h3','.cover','.ac-align-description','.ac-align-includes'];
+ cards.forEach(c=>{for(const el of c.querySelectorAll(selectors.join(','))){el.style.removeProperty('--ac-align-min');el.style.removeProperty('min-height');}});
  if(mobile.matches)return;
  for(const grid of groups){
- const rows=[];
- for(const card of grid.querySelectorAll(':scope > .route:not(.hide)')){
- if(!card.getClientRects().length)continue;
- const y=card.offsetTop;let row=rows.find(r=>Math.abs(r.y-y)<4);if(!row){row={y,cards:[]};rows.push(row)}row.cards.push(card);
- }
- for(const row of rows){
- if(row.cards.length<2)continue;
- for(const selector of ['.cover h3','.cover','.ac-align-description','.ac-align-includes']){
- const nodes=row.cards.map(c=>c.querySelector(selector)).filter(Boolean);
- const max=Math.max(0,...nodes.map(n=>n.getBoundingClientRect().height));
- nodes.forEach(n=>n.style.setProperty('--ac-align-min',Math.ceil(max)+'px'));
+ const visible=[...grid.querySelectorAll(':scope > .route:not(.hide)')].filter(c=>c.getClientRects().length);
+ const cols=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+ if(cols<2)continue;
+ for(let i=0;i<visible.length;i+=cols){
+ const row=visible.slice(i,i+cols);
+ for(const selector of selectors){
+ const nodes=row.map(c=>c.querySelector(selector)).filter(Boolean);
+ const max=Math.max(0,...nodes.map(n=>n.offsetHeight));
+ nodes.forEach(n=>{n.style.setProperty('min-height',Math.ceil(max)+'px','important');});
  }
  }
  }
