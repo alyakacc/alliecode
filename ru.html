@@ -2277,5 +2277,5 @@ schedule();
 function apply(f){if(!buttons.some(b=>b.dataset.f===f))return;buttons.forEach(b=>{const active=b.dataset.f===f;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});groups.forEach(g=>{const hide=f!=='all'&&g.dataset.group!==f;g.hidden=hide;g.querySelectorAll('.route').forEach(c=>{c.hidden=hide;c.classList.toggle('hide',hide);});});window.dispatchEvent(new Event('resize'));}
 buttons.forEach(b=>{b.type='button';b.addEventListener('click',e=>{e.preventDefault();apply(b.dataset.f);});});apply('all');
 })();
-</script></body>
+</script><style id="ac-remove-card-divider">#services .service-group .route>.cover{border-bottom:0!important;box-shadow:none!important}#services .service-group .route>.body{border-top:0!important;box-shadow:none!important}#services .service-group .route>.cover::after{border-bottom:0!important}#services .service-group .route>.body::before{border-top:0!important}</style></body>
 </html>
