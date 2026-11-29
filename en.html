@@ -1564,7 +1564,7 @@ html.ac-intro-active #ac-intro{display:grid}
 <h2>Make your website <em>generate more leads</em></h2>
 <p class="lead">Choose a complete website package or an individual service. I’ll provide an exact quote and timeline after a brief call.</p>
 </div>
-<div aria-label="Service filters" class="filters" role="group"><button class="on" data-f="all">All</button><button class="" data-f="format">Ways to Work Together</button><button class="" data-f="site">Website Types</button><button class="" data-f="care">Support, Marketing &amp; Integrations</button></div>
+<div aria-label="Service filters" class="filters" role="group"><button class="on" data-f="all" type="button" onclick="window.acFilterServices('all');return false;">All</button><button class="" data-f="format" type="button" onclick="window.acFilterServices('format');return false;">Ways to Work Together</button><button class="" data-f="site" type="button" onclick="window.acFilterServices('site');return false;">Website Types</button><button class="" data-f="care" type="button" onclick="window.acFilterServices('care');return false;">Support, Marketing &amp; Integrations</button></div>
 </div>
 <div class="quiz" id="quiz">
 <div class="quiz-cta">
@@ -2292,9 +2292,12 @@ window.addEventListener('resize',schedule,{passive:true});window.addEventListene
 const observer=new MutationObserver(schedule);groups.forEach(g=>observer.observe(g,{subtree:true,attributes:true,attributeFilter:['class','hidden'],childList:true}));
 schedule();
 })();</script><style id="ac-service-filter-fix">#services .service-group[hidden],#services .service-group .route[hidden]{display:none!important}#services .filters{position:relative;z-index:3;pointer-events:auto}#services .filters button{pointer-events:auto;cursor:pointer}</style><script id="ac-service-filter-fix-js">
-(()=>{const root=document.getElementById('services');if(!root)return;const buttons=[...root.querySelectorAll('.filters button[data-f]')],groups=[...root.querySelectorAll('.service-group[data-group]')];if(!buttons.length)return;
-function apply(f){if(!buttons.some(b=>b.dataset.f===f))return;buttons.forEach(b=>{const active=b.dataset.f===f;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});groups.forEach(g=>{const hide=f!=='all'&&g.dataset.group!==f;g.hidden=hide;g.querySelectorAll('.route').forEach(c=>{c.hidden=hide;c.classList.toggle('hide',hide);});});window.dispatchEvent(new Event('resize'));}
-buttons.forEach(b=>{b.type='button';b.addEventListener('click',e=>{e.preventDefault();apply(b.dataset.f);});});apply('all');
-})();
-</script><style id="ac-remove-card-divider">#services .service-group .route>.cover{border-bottom:0!important;box-shadow:none!important}#services .service-group .route>.body{border-top:0!important;box-shadow:none!important}#services .service-group .route>.cover::after{border-bottom:0!important}#services .service-group .route>.body::before{border-top:0!important}</style></body>
+window.acFilterServices=function(f){
+const root=document.getElementById('services');if(!root)return;
+root.querySelectorAll('.filters button[data-f]').forEach(b=>{const on=b.dataset.f===f;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+root.querySelectorAll('.service-group[data-group]').forEach(g=>{const hide=f!=='all'&&g.dataset.group!==f;g.hidden=hide;g.style.setProperty('display',hide?'none':'block','important');g.querySelectorAll('.route').forEach(c=>{c.hidden=hide;c.classList.toggle('hide',hide);});});
+window.dispatchEvent(new Event('resize'));
+};
+document.addEventListener('click',function(e){const b=e.target.closest('#services .filters button[data-f]');if(!b)return;e.preventDefault();window.acFilterServices(b.dataset.f);},true);
+</script><style id="ac-remove-card-divider">#services .service-group .route>.cover{border-bottom:0!important;box-shadow:none!important}#services .service-group .route>.body{border-top:0!important;box-shadow:none!important}#services .service-group .route>.cover::after{border-bottom:0!important}#services .service-group .route>.body::before{border-top:0!important}</style><style id="ac-toggle-bottom-alignment">#services .service-group[data-group] .routes .route>.body>.ac-align-toggle{margin-top:auto!important;margin-bottom:0!important;flex:none!important}#services .service-group[data-group] .routes .route>.body:has(>.ac-align-toggle)>.foot{margin-top:0!important}#services .routes-head{position:relative;z-index:10}#services .filters button{position:relative;z-index:11;pointer-events:auto!important}#services .filters::before,#services .filters::after,#services .filters button::before,#services .filters button::after{pointer-events:none!important}</style></body>
 </html>
