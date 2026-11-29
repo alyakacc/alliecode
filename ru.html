@@ -2209,5 +2209,23 @@ main>.hero.hero-v2{padding-bottom:var(--ac-section-half)}
 main>#services,footer#contact{padding-top:var(--ac-section-half)}
 @media(max-width:880px){:root{--section-space:64px}}
 @media(max-width:640px){:root{--section-space:48px;--type-lead:1rem;--type-h3:1.375rem}}
-</style></body>
+</style><style id="ac-card-alignment-v11">/* Final UX/UI Polish v1.1 — card alignment */
+#services .service-group .routes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:22px!important;max-width:none;width:100%;overflow:visible!important}
+#services .service-group .routes>.route:not(.hide){display:flex!important;flex-direction:column!important;align-self:stretch!important;position:relative!important;top:auto!important;height:auto!important;min-width:0;min-height:0!important;margin:0!important;transform:none!important}
+#services .service-group .routes>.route.hide{display:none!important}
+#services .service-group .route>.cover{flex:none!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:16px!important;aspect-ratio:auto!important;height:auto!important;min-height:var(--ac-align-min,0px)!important;padding:26px 28px 12px!important}
+#services .service-group .route .cover .service-emoji{position:relative!important;inset:auto!important}
+#services .service-group .route .cover h3{position:relative!important;inset:auto!important;margin:0!important;min-height:var(--ac-align-min,0px);overflow-wrap:anywhere}
+#services .service-group .route>.body{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:16px!important;padding:0 28px 28px!important;overflow:visible!important}
+#services .ac-align-description,#services .ac-align-includes{min-height:var(--ac-align-min,0px);margin:0!important;flex:none!important}
+#services .service-list li[hidden]{display:none!important}
+#services .ac-align-toggle{align-self:flex-start;background:none;border:0;color:inherit;opacity:.85;padding:8px 0;min-height:44px;font:inherit;text-align:left;cursor:pointer}
+#services .ac-align-toggle::after{content:' ▾'}
+#services .ac-aligned-open .ac-align-toggle::after{content:' ▴'}
+#services .service-group .route .foot{margin-top:auto!important;flex:none!important}
+#services .service-group .route .foot .btn{width:100%;min-height:48px}
+#services :is(#r-app,#r-pr) .body{min-height:300px!important}
+#services :is(#r-app,#r-pr) .soon-stage{flex:1 1 auto;min-height:220px}
+@media(max-width:640px){#services .service-group .routes{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}#services .service-group .route>.cover{padding:22px 20px 12px!important}#services .service-group .route>.body{padding:0 20px 22px!important}#services :is(#r-app,#r-pr) .body{min-height:240px!important}#services :is(#r-app,#r-pr) .soon-stage{min-height:170px}}
+</style><script defer src="./card-alignment-v11.js?v=1"></script></body>
 </html>
