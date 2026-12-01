@@ -1775,14 +1775,14 @@ html.ac-intro-active #ac-intro{display:grid}
       data.options.forEach(([v,emoji,label])=>{
         if(main.includes(qSupport[v]||v)|| (v==='basic'&&main.some(id=>['seo','plus'].includes(id)))||(v==='standard'&&main.includes('plus')))return;
         const b=document.createElement('button');b.type='button';b.className='q-multi-choice';
-        const icon=document.createElement('span');icon.className='emo';icon.setAttribute('aria-hidden','true');icon.textContent=emoji;
+        const icon=document.createElement('span');icon.className='emo';icon.setAttribute('aria-hidden','true');icon.textContent=emoji;if(emoji==='❓')icon.classList.add('q-question-emoji');
         b.append(icon,document.createTextNode(label));b.addEventListener('click',()=>{if(selected.has(v))selected.delete(v);else if(selected.size<3)selected.add(v);refresh();});choices.push([v,b]);opts.appendChild(b);
       });
       next.addEventListener('click',()=>{qHistory.push({key,value:[...selected]});qFinish();});
       opts.append(hint,next);refresh();
     }else data.options.forEach(([value,emoji,label,next])=>{
       const btn=document.createElement('button');btn.type='button';
-      const icon=document.createElement('span');icon.className='emo';icon.setAttribute('aria-hidden','true');icon.textContent=emoji;
+      const icon=document.createElement('span');icon.className='emo';icon.setAttribute('aria-hidden','true');icon.textContent=emoji;if(emoji==='❓')icon.classList.add('q-question-emoji');
       btn.append(icon,document.createTextNode(label));
       btn.addEventListener('click',()=>{
         qHistory.push({key,value});
@@ -2351,5 +2351,5 @@ html[data-cream-theme=light] body main #services .service-group .route .foot .bt
 html[data-cream-theme=light] body main #services .service-group .routes .route:nth-child(n):not(.hide),html[data-cream-theme=light] body main :is(.fact,.step,.quiz-cta,.quiz-box,.q-card,.rv,.page,.final-card,details,form,.cert,.snap,.q-snap):nth-child(n){background:#FAF6F0!important;border-color:rgba(190,158,103,.38)!important}
 html[data-cream-theme=light] body main #services .service-group .routes .route:nth-child(n):not(.hide)>.cover,html[data-cream-theme=light] body main #services .service-group .routes .route:nth-child(n):not(.hide)>.body{background:transparent!important}
 html[data-cream-theme=light] body main #services .service-group .route .foot .btn,html[data-cream-theme=light] body main #services .service-group .route .foot .btn:hover,html[data-cream-theme=light] body main section:not(.hero-v2) .btn.btn-bordo{background:#5C2232!important;color:#FAF6F0!important;border-color:#5C2232!important}
-</style></body>
+</style><style id="ac-question-emoji-soft">#quiz .q-opts button .emo.q-question-emoji{opacity:.76!important;filter:saturate(.78)!important}#quiz .q-snap .emoji-icon:has(img[src*="%E2%9D%93"]){opacity:.76!important;filter:saturate(.78)!important}</style></body>
 </html>
